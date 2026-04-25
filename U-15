@@ -1,0 +1,13 @@
+#!/bin/bash
+echo "----------"
+echo "U-15 check"
+echo "----------"
+CHECK_RESULT=$(find / \( -nouser -o -nogroup \) -xdev -ls 2>/dev/null)
+
+if [ -z "$CHECK_RESULT" ]; then
+	echo "result good: no file."
+else
+	echo "result bad: find file."
+	echo "file list"
+	echo "$CHECK_RESULT"
+fi
