@@ -1,0 +1,19 @@
+#!/bin/bash
+
+echo "[U-25] world writable"
+
+
+RESULT=$(find / -xdev -type f -perm -2 \
+    ! -path "/proc/*" \
+    ! -path "/sys/*" \
+    ! -path "/dev/*" \
+    ! -path "/run/*" \
+    ! -path "/tmp/*" \
+    ! -path "/var/tmp/*" 2>/dev/null)
+
+if [ -z "$RESULT" ]; then
+    echo "Result good": no world writable files
+else
+    echo "Result bad": check files
+    echo "$RESULT"
+fi
